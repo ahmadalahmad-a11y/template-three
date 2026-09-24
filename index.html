@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="meta.title">Ahmad | Front-End Developer</title>
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/elzero.css" />
+    <link rel="stylesheet" href="css/enhancements.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Apply stored theme/language before first paint to avoid a flash of the wrong mode -->
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("ahmad-theme");
+          var theme =
+            storedTheme ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          var lang = localStorage.getItem("ahmad-lang") || "en";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Start Header -->
+    <div class="header" id="header">
+      <div class="container">
+        <a href="#" class="logo" data-i18n="brand">Ahmad</a>
+        <div class="header-end">
+          <ul class="main-nav">
+            <li><a href="#articles" data-i18n="nav.articles">Articles</a></li>
+            <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+            <li><a href="#features" data-i18n="nav.features">Features</a></li>
+            <li class="has-mega-menu">
+              <a href="#" data-i18n="nav.more">More</a>
+              <!-- Start Megamenu -->
+              <div class="mega-menu">
+                <div class="image">
+                  <img src="imgs/megamenu.png" alt="" />
+                </div>
+                <ul class="links">
+                  <li>
+                    <a href="#testimonials"
+                      ><i class="far fa-comments fa-fw"></i>
+                      <span data-i18n="nav.testimonials">Testimonials</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#team"
+                      ><i class="far fa-user fa-fw"></i>
+                      <span data-i18n="nav.team">Collaborators</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#services"
+                      ><i class="far fa-building fa-fw"></i>
+                      <span data-i18n="nav.services">Services</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#our-skills"
+                      ><i class="far fa-check-circle fa-fw"></i>
+                      <span data-i18n="nav.skills">Skills</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#work-steps"
+                      ><i class="far fa-clipboard fa-fw"></i>
+                      <span data-i18n="nav.work">How I Work</span></a
+                    >
+                  </li>
+                </ul>
+                <ul class="links">
+                  <li>
+                    <a href="#events"
+                      ><i class="far fa-calendar-alt fa-fw"></i>
+                      <span data-i18n="nav.events">Workshops</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#pricing"
+                      ><i class="fas fa-server fa-fw"></i>
+                      <span data-i18n="nav.pricing">Freelance Plans</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#videos"
+                      ><i class="far fa-play-circle fa-fw"></i>
+                      <span data-i18n="nav.videos">Videos</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#stats"
+                      ><i class="far fa-chart-bar fa-fw"></i>
+                      <span data-i18n="nav.stats">Stats</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="#discount"
+                      ><i class="fas fa-percent fa-fw"></i>
+                      <span data-i18n="nav.contact">Start a Project</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+              <!-- End Megamenu -->
+            </li>
+          </ul>
+          <div class="site-controls">
+            <button
+              type="button"
+              class="theme-toggle"
+              id="theme-toggle"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+            >
+              <i class="fas fa-sun" aria-hidden="true"></i>
+              <i class="fas fa-moon" aria-hidden="true"></i>
+              <span class="theme-toggle__thumb"></span>
+            </button>
+            <button
+              type="button"
+              class="lang-toggle"
+              id="lang-toggle"
+              aria-label="Switch to Arabic"
+            >
+              <span data-i18n="lang.switch">عربي</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Header -->
+    <!-- Start Landing -->
+    <div class="landing">
+      <div class="container">
+        <div class="text">
+          <h1 data-i18n="hero.title">Welcome to Ahmad's World</h1>
+          <p data-i18n="hero.subtitle">
+            I'm Ahmad, a front-end developer who builds clean, accessible
+            interfaces. Here I share what I learn, what I ship, and how I think
+            about the web.
+          </p>
+        </div>
+        <div class="image">
+          <img src="imgs/landing-image.png" alt="" />
+        </div>
+      </div>
+      <a href="#articles" class="go-down">
+        <i class="fas fa-angle-double-down fa-2x"></i>
+      </a>
+    </div>
+    <!-- End Landing -->
+    <!-- Start Articles -->
+    <div class="articles" id="articles">
+      <h2 class="main-title" data-i18n="articles.title">Articles</h2>
+      <div class="container">
+        <div class="box">
+          <img src="imgs/cat-01.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.1.title">Accessible UI from Day One</h3>
+            <p data-i18n="articles.1.body">
+              How Ahmad designs keyboard-friendly layouts, contrast, and
+              semantics before the first visual polish.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-02.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.2.title">CSS That Grows With You</h3>
+            <p data-i18n="articles.2.body">
+              A practical architecture Ahmad uses: custom properties, logical
+              properties, and components that stay maintainable.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-03.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.3.title">JavaScript Without the Noise</h3>
+            <p data-i18n="articles.3.body">
+              Small modules, clear state, and native APIs — the patterns Ahmad
+              reaches for on real client work.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-04.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.4.title">Dark Mode Without a Flash</h3>
+            <p data-i18n="articles.4.body">
+              Persisting theme choice, respecting prefers-color-scheme, and
+              painting the right colors before first paint.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-05.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.5.title">RTL as a First-Class Layout</h3>
+            <p data-i18n="articles.5.body">
+              Building bilingual pages with dir, lang, and logical CSS so Arabic
+              and English feel equally native.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-06.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.6.title">Performance on a Budget</h3>
+            <p data-i18n="articles.6.body">
+              Keeping 60fps with transform and opacity, lazy work via
+              Intersection Observer, and no extra libraries.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-07.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.7.title">Design Systems in Practice</h3>
+            <p data-i18n="articles.7.body">
+              Tokens, spacing, and reusable cards — how Ahmad turns a template
+              into a consistent product language.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+        <div class="box">
+          <img src="imgs/cat-08.jpg" alt="" />
+          <div class="content">
+            <h3 data-i18n="articles.8.title">Shipping Side Projects</h3>
+            <p data-i18n="articles.8.body">
+              From idea to live URL: the checklist Ahmad follows to finish work
+              instead of leaving it in drafts.
+            </p>
+          </div>
+          <div class="info">
+            <a href="#articles" data-i18n="articles.more">Read More</a>
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spikes"></div>
+    <!-- End Articles -->
+    <!-- Start Gallery -->
+    <div class="gallery" id="gallery">
+      <h2 class="main-title" data-i18n="gallery.title">Gallery</h2>
+      <div class="container">
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-01.png" alt="" />
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-02.png" alt="" />
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-03.jpg" alt="" />
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-04.png" alt="" />
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-05.jpg" alt="" />
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <img src="imgs/gallery-06.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Gallery -->
+    <!-- Start Features -->
+    <div class="features" id="features">
+      <h2 class="main-title" data-i18n="features.title">What I Value</h2>
+      <div class="container">
+        <div class="box quality">
+          <div class="img-holder">
+            <img src="imgs/features-01.jpg" alt="" />
+          </div>
+          <h2 data-i18n="features.quality.title">Quality</h2>
+          <p data-i18n="features.quality.body">
+            Ahmad ships interfaces that look sharp and hold up in production —
+            tested, accessible, and easy to extend.
+          </p>
+          <a href="#features" data-i18n="features.more">Learn More</a>
+        </div>
+        <div class="box time">
+          <div class="img-holder">
+            <img src="imgs/features-02.jpg" alt="" />
+          </div>
+          <h2 data-i18n="features.time.title">Delivery</h2>
+          <p data-i18n="features.time.body">
+            Clear scope, honest timelines, and focused iterations so your
+            product moves without wasted cycles.
+          </p>
+          <a href="#features" data-i18n="features.more">Learn More</a>
+        </div>
+        <div class="box passion">
+          <div class="img-holder">
+            <img src="imgs/features-03.jpg" alt="" />
+          </div>
+          <h2 data-i18n="features.passion.title">Craft</h2>
+          <p data-i18n="features.passion.body">
+            Details matter: motion, spacing, copy, and the last 10% that make a
+            site feel considered.
+          </p>
+          <a href="#features" data-i18n="features.more">Learn More</a>
+        </div>
+      </div>
+    </div>
+    <!-- End Features -->
+    <!-- Start Testimonials -->
+    <div class="testimonials" id="testimonials">
+      <h2 class="main-title" data-i18n="testimonials.title">Client Notes</h2>
+      <div class="container">
+        <div class="box">
+          <img src="imgs/avatar-01.png" alt="" />
+          <h3>Mohamed Farag</h3>
+          <span class="title" data-i18n="t.1.role">Product Manager</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+          <p data-i18n="t.1.body">
+            Ahmad turned a messy brief into a calm, fast website. Communication
+            was clear and the UI felt premium.
+          </p>
+        </div>
+        <div class="box">
+          <img src="imgs/avatar-02.png" alt="" />
+          <h3>Mohamed Ibrahim</h3>
+          <span class="title" data-i18n="t.2.role">Startup Founder</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+          <p data-i18n="t.2.body">
+            We hired Ahmad for a landing rebuild. Conversion improved, and the
+            dark mode work was done properly.
+          </p>
+        </div>
+        <div class="box">
+          <img src="imgs/avatar-03.png" alt="" />
+          <h3>Shady Nabil</h3>
+          <span class="title" data-i18n="t.3.role">Design Lead</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+          <p data-i18n="t.3.body">
+            Working with Ahmad is easy. He respects the design system and still
+            finds smarter front-end solutions.
+          </p>
+        </div>
+        <div class="box">
+          <img src="imgs/avatar-04.png" alt="" />
+          <h3>Amr Hendawy</h3>
+          <span class="title" data-i18n="t.4.role">Agency Partner</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+          </div>
+          <p data-i18n="t.4.body">
+            Reliable, bilingual, and detail-oriented. Ahmad is the developer we
+            recommend when the UI has to be right.
+          </p>
+        </div>
+        <div class="box">
+          <img src="imgs/avatar-05.png" alt="" />
+          <h3>Sherief Ashraf</h3>
+          <span class="title" data-i18n="t.5.role">Marketing Director</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+          <p data-i18n="t.5.body">
+            The new pages Ahmad built load quickly and read well in both English
+            and Arabic. Our team is happier shipping.
+          </p>
+        </div>
+        <div class="box">
+          <img src="imgs/avatar-06.png" alt="" />
+          <h3>Osama Mohamed</h3>
+          <span class="title" data-i18n="t.6.role">CTO</span>
+          <div class="rate">
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="filled fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <i class="far fa-star"></i>
+          </div>
+          <p data-i18n="t.6.body">
+            Clean markup, no library bloat, and animations that never fight the
+            layout. Ahmad knows modern front-end.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- End Testimonials -->
+    <!-- Start Team -->
+    <div class="team" id="team">
+      <h2 class="main-title" data-i18n="team.title">People I Work With</h2>
+      <div class="container">
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-01.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.1.name">Ahmad</h3>
+            <p data-i18n="team.1.role">Front-End Developer & site author</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-02.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.2.name">Layla Hassan</h3>
+            <p data-i18n="team.2.role">Product designer</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-03.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.3.name">Omar Saleh</h3>
+            <p data-i18n="team.3.role">Full-stack collaborator</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-04.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.4.name">Nour Ali</h3>
+            <p data-i18n="team.4.role">UX researcher</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-05.png" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.5.name">Karim Fadel</h3>
+            <p data-i18n="team.5.role">Motion & interaction</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-06.png" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.6.name">Hana Mostafa</h3>
+            <p data-i18n="team.6.role">Content & localization</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-07.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.7.name">Youssef Nabil</h3>
+            <p data-i18n="team.7.role">Backend partner</p>
+          </div>
+        </div>
+        <div class="box">
+          <div class="data">
+            <img src="imgs/team-08.jpg" alt="" />
+            <div class="social">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </div>
+          </div>
+          <div class="info">
+            <h3 data-i18n="team.8.name">Sara Ibrahim</h3>
+            <p data-i18n="team.8.role">QA & accessibility</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="spikes"></div>
+    <!-- End Team -->
+    <!-- Start Services -->
+    <div class="services" id="services">
+      <h2 class="main-title" data-i18n="services.title">Services</h2>
+      <div class="container">
+        <div class="box">
+          <i class="fas fa-user-shield fa-4x"></i>
+          <h3 data-i18n="services.1">Web Security</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+        <div class="box">
+          <i class="fas fa-tools fa-4x"></i>
+          <h3 data-i18n="services.2">Debugging</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+        <div class="box">
+          <i class="fas fa-map-marked-alt fa-4x"></i>
+          <h3 data-i18n="services.3">Remote Delivery</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+        <div class="box">
+          <i class="fas fa-laptop-code fa-4x"></i>
+          <h3 data-i18n="services.4">Front-End Build</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+        <div class="box">
+          <i class="fas fa-palette fa-4x"></i>
+          <h3 data-i18n="services.5">UI Design</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+        <div class="box">
+          <i class="fas fa-bullhorn fa-4x"></i>
+          <h3 data-i18n="services.6">Launch Support</h3>
+          <div class="info">
+            <a href="#" data-i18n="services.details">Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Services -->
+    <!-- Start Skills -->
+    <div class="our-skills" id="our-skills">
+      <h2 class="main-title" data-i18n="skills.title">Ahmad's Skills</h2>
+      <div class="container">
+        <img src="imgs/skills.png" alt="" />
+        <div class="skills">
+          <div class="skill">
+            <h3>HTML <span>80%</span></h3>
+            <div class="the-progress">
+              <span style="width: 0" data-width="80%"></span>
+            </div>
+          </div>
+          <div class="skill">
+            <h3>CSS <span>85%</span></h3>
+            <div class="the-progress">
+              <span style="width: 0" data-width="85%"></span>
+            </div>
+          </div>
+          <div class="skill">
+            <h3>JavaScript <span>70%</span></h3>
+            <div class="the-progress">
+              <span style="width: 0" data-width="70%"></span>
+            </div>
+          </div>
+          <div class="skill">
+            <h3>Python <span>80%</span></h3>
+            <div class="the-progress">
+              <span style="width: 0" data-width="80%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Skills -->
+    <!-- Start Work Steps -->
+    <div class="work-steps" id="work-steps">
+      <h2 class="main-title" data-i18n="work.title">How I Work</h2>
+      <div class="container">
+        <img src="imgs/work-steps.png" alt="" class="image" />
+        <div class="info">
+          <div class="box">
+            <img src="imgs/work-steps-1.png" alt="" />
+            <div class="text">
+              <h3 data-i18n="work.1.title">Discovery</h3>
+              <p data-i18n="work.1.body">
+                Ahmad starts with goals, users, and constraints. We agree on
+                scope, language needs, and what success looks like.
+              </p>
+            </div>
+          </div>
+          <div class="box">
+            <img src="imgs/work-steps-2.png" alt="" />
+            <div class="text">
+              <h3 data-i18n="work.2.title">Architecture</h3>
+              <p data-i18n="work.2.body">
+                Structure first: semantic HTML, CSS tokens, and a layout that
+                already thinks in LTR and RTL.
+              </p>
+            </div>
+          </div>
+          <div class="box">
+            <img src="imgs/work-steps-3.png" alt="" />
+            <div class="text">
+              <h3 data-i18n="work.3.title">Development</h3>
+              <p data-i18n="work.3.body">
+                Build, refine, and ship. Performant motion, dark mode, and copy
+                that sounds like you in English and Arabic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Work Steps -->
+    <!-- Start Events -->
+    <div class="events" id="events">
+      <div class="dots dots-up"></div>
+      <div class="dots dots-down"></div>
+      <h2 class="main-title" data-i18n="events.title">Next Workshop</h2>
+      <div class="container">
+        <img src="imgs/events.png" alt="" />
+        <div class="info">
+          <div class="time">
+            <div class="unit">
+              <span class="days">15</span>
+              <span data-i18n="events.days">Days</span>
+            </div>
+            <div class="unit">
+              <span class="hours">08</span>
+              <span data-i18n="events.hours">Hours</span>
+            </div>
+            <div class="unit">
+              <span class="minutes">45</span>
+              <span data-i18n="events.minutes">Minutes</span>
+            </div>
+            <div class="unit">
+              <span class="seconds">55</span>
+              <span data-i18n="events.seconds">Seconds</span>
+            </div>
+          </div>
+          <h2 class="title" data-i18n="events.eventTitle">
+            Front-End Lab with Ahmad
+          </h2>
+          <p class="description" data-i18n="events.eventBody">
+            A live session where Ahmad walks through modern CSS, bilingual
+            layouts, and how to ship a personal site that feels
+            production-ready.
+          </p>
+        </div>
+        <div class="subscribe">
+          <form action="">
+            <input
+              type="email"
+              data-i18n-placeholder="events.email"
+              placeholder="Enter your email"
+            />
+            <input
+              type="submit"
+              data-i18n-value="events.subscribe"
+              value="Subscribe"
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- End Events -->
+    <!-- Start Pricing -->
+    <div class="pricing" id="pricing">
+      <div class="dots dots-up"></div>
+      <div class="dots dots-down"></div>
+      <h2 class="main-title" data-i18n="pricing.title">Freelance Plans</h2>
+      <div class="container">
+        <div class="box">
+          <div class="title" data-i18n="pricing.basic.title">Starter</div>
+          <img src="imgs/hosting-basic.png" alt="" />
+          <div class="price">
+            <span class="amount">$15</span>
+            <span class="time" data-i18n="pricing.perMonth">Per Project</span>
+          </div>
+          <ul>
+            <li data-i18n="pricing.basic.1">One-page landing</li>
+            <li data-i18n="pricing.basic.2">Responsive layout</li>
+            <li data-i18n="pricing.basic.3">Light / dark theme</li>
+            <li data-i18n="pricing.basic.4">Basic SEO setup</li>
+            <li data-i18n="pricing.basic.5">Email support</li>
+          </ul>
+          <a href="#" data-i18n="pricing.choose">Choose Plan</a>
+        </div>
+        <div class="box popular">
+          <div class="label" data-i18n="pricing.popular">Most Requested</div>
+          <div class="title" data-i18n="pricing.pro.title">Growth</div>
+          <img src="imgs/hosting-advanced.png" alt="" />
+          <div class="price">
+            <span class="amount">$25</span>
+            <span class="time" data-i18n="pricing.perMonth">Per Project</span>
+          </div>
+          <ul>
+            <li data-i18n="pricing.pro.1">Multi-section site</li>
+            <li data-i18n="pricing.pro.2">EN / AR language toggle</li>
+            <li data-i18n="pricing.pro.3">Motion & micro-interactions</li>
+            <li data-i18n="pricing.pro.4">Contact form wiring</li>
+            <li data-i18n="pricing.pro.5">Priority revisions</li>
+          </ul>
+          <a href="#" data-i18n="pricing.choose">Choose Plan</a>
+        </div>
+        <div class="box">
+          <div class="title" data-i18n="pricing.plus.title">Partner</div>
+          <img src="imgs/hosting-professional.png" alt="" />
+          <div class="price">
+            <span class="amount">$45</span>
+            <span class="time" data-i18n="pricing.perMonth">Per Project</span>
+          </div>
+          <ul>
+            <li data-i18n="pricing.plus.1">Custom UI system</li>
+            <li data-i18n="pricing.plus.2">Performance pass</li>
+            <li data-i18n="pricing.plus.3">Accessibility review</li>
+            <li data-i18n="pricing.plus.4">Ongoing iteration</li>
+            <li data-i18n="pricing.plus.5">Direct Slack / WhatsApp</li>
+          </ul>
+          <a href="#" data-i18n="pricing.choose">Choose Plan</a>
+        </div>
+      </div>
+    </div>
+    <!-- End Pricing -->
+    <!-- Start Videos -->
+    <div class="videos" id="videos">
+      <h2 class="main-title" data-i18n="videos.title">Ahmad's Videos</h2>
+      <div class="container">
+        <div class="holder">
+          <div class="list">
+            <div class="name">
+              <span data-i18n="videos.list">Latest Lessons</span>
+              <i class="fas fa-random"></i>
+            </div>
+            <ul>
+              <li>
+                <span data-i18n="videos.1">Building a bilingual header</span
+                ><span>05:18</span>
+              </li>
+              <li>
+                <span data-i18n="videos.2">CSS variables for theming</span
+                ><span>03:18</span>
+              </li>
+              <li>
+                <span data-i18n="videos.3"
+                  >Intersection Observer, explained</span
+                ><span>05:25</span>
+              </li>
+              <li>
+                <span data-i18n="videos.4">Logical properties for RTL</span
+                ><span>04:16</span>
+              </li>
+              <li>
+                <span data-i18n="videos.5">Forms that feel fast</span
+                ><span>07:48</span>
+              </li>
+              <li>
+                <span data-i18n="videos.6">Card layouts that don't break</span
+                ><span>03:12</span>
+              </li>
+              <li>
+                <span data-i18n="videos.7">Shipping your first portfolio</span
+                ><span>08:10</span>
+              </li>
+            </ul>
+          </div>
+          <div class="preview">
+            <img src="imgs/video-preview.jpg" alt="" />
+            <div class="info" data-i18n="videos.preview">
+              Intersection Observer, explained
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Videos -->
+    <!-- Start Stats -->
+    <div class="stats" id="stats">
+      <h2 data-i18n="stats.title">Ahmad in Numbers</h2>
+      <div class="container">
+        <div class="box">
+          <i class="far fa-user fa-2x fa-fw"></i>
+          <span class="number" data-goal="150">0</span>
+          <span class="text" data-i18n="stats.clients">Clients</span>
+        </div>
+        <div class="box">
+          <i class="fas fa-code fa-2x fa-fw"></i>
+          <span class="number" data-goal="135">0</span>
+          <span class="text" data-i18n="stats.projects">Projects</span>
+        </div>
+        <div class="box">
+          <i class="fas fa-globe-asia fa-2x fa-fw"></i>
+          <span class="number" data-goal="50">0</span>
+          <span class="text" data-i18n="stats.countries">Countries</span>
+        </div>
+        <div class="box">
+          <i class="far fa-money-bill-alt fa-2x fa-fw"></i>
+          <span class="number" data-goal="500">0</span>
+          <span class="text" data-i18n="stats.hours">Hours Coded</span>
+        </div>
+      </div>
+    </div>
+    <!-- End Stats -->
+    <!-- Start Discount -->
+    <div class="discount" id="discount">
+      <div class="image">
+        <div class="content">
+          <h2 data-i18n="contact.offerTitle">Let's Build Together</h2>
+          <p data-i18n="contact.offerBody">
+            Have a product, brand, or personal site in mind? Ahmad designs and
+            develops modern front-end experiences: bilingual, fast, and ready
+            for real users.
+          </p>
+          <img src="imgs/discount.png" alt="" />
+        </div>
+      </div>
+      <div class="form">
+        <div class="content">
+          <h2 data-i18n="contact.formTitle">Start a Project</h2>
+          <form action="">
+            <input
+              class="input"
+              type="text"
+              data-i18n-placeholder="contact.name"
+              placeholder="Your name"
+              name="name"
+            />
+            <input
+              class="input"
+              type="email"
+              data-i18n-placeholder="contact.email"
+              placeholder="Your email"
+              name="email"
+            />
+            <input
+              class="input"
+              type="text"
+              data-i18n-placeholder="contact.phone"
+              placeholder="Your phone"
+              name="mobile"
+            />
+            <textarea
+              class="input"
+              data-i18n-placeholder="contact.message"
+              placeholder="Tell Ahmad about your project"
+              name="message"
+            ></textarea>
+            <input type="submit" data-i18n-value="contact.send" value="Send" />
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- End Discount -->
+    <!-- Start Footer -->
+    <div class="footer">
+      <div class="container">
+        <div class="box">
+          <h3 data-i18n="brand">Ahmad</h3>
+          <ul class="social">
+            <li>
+              <a href="#" class="facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="youtube">
+                <i class="fab fa-youtube"></i>
+              </a>
+            </li>
+          </ul>
+          <p class="text" data-i18n="footer.bio">
+            Ahmad is a front-end developer focused on clean HTML & CSS,
+            thoughtful motion, and websites that work just as well in Arabic as
+            in English.
+          </p>
+        </div>
+        <div class="box">
+          <ul class="links">
+            <li><a href="#articles" data-i18n="footer.l1">Articles</a></li>
+            <li><a href="#gallery" data-i18n="footer.l2">Selected work</a></li>
+            <li><a href="#events" data-i18n="footer.l3">Workshops</a></li>
+            <li>
+              <a href="#pricing" data-i18n="footer.l4">Freelance plans</a>
+            </li>
+            <li><a href="#discount" data-i18n="footer.l5">Get in touch</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <div class="line">
+            <i class="fas fa-map-marker-alt fa-fw"></i>
+            <div class="info" data-i18n="footer.address">
+              Remote · Available worldwide
+            </div>
+          </div>
+          <div class="line">
+            <i class="far fa-clock fa-fw"></i>
+            <div class="info" data-i18n="footer.hours">
+              Working hours: 10:00 - 18:00
+            </div>
+          </div>
+          <div class="line">
+            <i class="fas fa-phone-volume fa-fw"></i>
+            <div class="info">
+              <span>+20123456789</span>
+              <span>+20198765432</span>
+            </div>
+          </div>
+        </div>
+        <div class="box footer-gallery">
+          <img src="imgs/gallery-01.png" alt="" />
+          <img src="imgs/gallery-02.png" alt="" />
+          <img src="imgs/gallery-03.jpg" alt="" />
+          <img src="imgs/gallery-04.png" alt="" />
+          <img src="imgs/gallery-05.jpg" alt="" />
+          <img src="imgs/gallery-06.png" alt="" />
+        </div>
+      </div>
+      <p class="copyright" data-i18n="footer.copy">Made with &lt;3 by Ahmad</p>
+    </div>
+    <!-- End Footer -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
